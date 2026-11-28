@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>NOVACUBE | Your Cube. Our Care.</title>
+<style>
+:root {
+  --navy:#07152f;
+  --blue:#1769ff;
+  --cyan:#39d8ff;
+  --bg:#f4f7fc;
+  --text:#172744;
+  --muted:#73819a;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+
+/* HEADER */
+header{
+ background:#07152f;color:white;position:sticky;top:0;z-index:99;
+ box-shadow:0 5px 25px #0002
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a{font-size:14px;color:#dce8ff;transition:.2s}
+.menu a:hover{color:var(--cyan)}
+.nav-btn{background:var(--blue);padding:12px 18px;border-radius:10px;color:white!important}
+
+/* HERO */
+.hero{
+ background:radial-gradient(circle at 80% 30%,#1553a5 0,transparent 35%),
+ linear-gradient(120deg,#07152f,#102c5d);
+ color:white;overflow:hidden
+}
+.hero-content{
+ min-height:510px;display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:35px;padding:55px 0
+}
+.pill{
+ display:inline-block;padding:9px 14px;border:1px solid #ffffff45;
+ border-radius:30px;color:#9ceaff;font-size:12px;letter-spacing:1px
+}
+.hero h1{font-size:clamp(43px,6vw,72px);line-height:1.05;margin:24px 0}
+.hero h1 span{
+ background:linear-gradient(90deg,#fff,#54dfff);
+ -webkit-background-clip:text;color:transparent
+}
+.hero p{color:#c7d7f4;font-size:17px;line-height:1.8;max-width:550px}
+.buttons{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{
+ display:inline-block;padding:14px 21px;border-radius:10px;
+ font-weight:bold;border:1px solid transparent;transition:.25s
+}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--blue);color:white;box-shadow:0 8px 25px #1769ff55}
+.outline{border-color:#ffffff70;color:white}
+.cube-art{display:grid;place-items:center;min-height:340px}
+.cube{
+ width:220px;height:220px;padding:10px;display:grid;
+ grid-template-columns:repeat(3,1fr);gap:7px;
+ background:#07101f;border-radius:25px;
+ transform:rotate(-12deg);
+ box-shadow:25px 35px 65px #0008;
+ animation:float 5s infinite ease-in-out
+}
+.cube div{border-radius:8px;background:#f5f7ff}
+.cube div:nth-child(2),.cube div:nth-child(4),.cube div:nth-child(8){background:#23bfff}
+.cube div:nth-child(3),.cube div:nth-child(7){background:#ffd43b}
+.cube div:nth-child(5){background:#f04455}
+@keyframes float{50%{transform:translateY(-15px) rotate(-7deg)}}
+
+/* FEATURES */
+.features{background:white;border-bottom:1px solid #e5eaf3}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}
+.feature{text-align:center;border-right:1px solid #e5eaf3;padding:8px}
+.feature:last-child{border:0}
+.feature b{display:block;margin-bottom:6px}
+.feature small{color:var(--muted)}
+
+/* SECTIONS */
+section.content{padding:75px 0}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:var(--blue);font-weight:bold;letter-spacing:2px}
+.heading h2{font-size:36px;margin:12px 0}
+.heading p{color:var(--muted);line-height:1.7}
+.notice{
+ background:#e9f3ff;border:1px solid #c8e0ff;padding:18px;
+ border-radius:13px;margin-bottom:25px;line-height:1.7;color:#25466f
+}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{
+ background:white;border:1px solid #e6ebf3;border-radius:16px;
+ overflow:hidden;transition:.25s
+}
+.product:hover{transform:translateY(-6px);box-shadow:0 18px 35px #102c5d16}
+.product-image{
+ height:185px;background:linear-gradient(140deg,#eaf3ff,#d7e8ff);
+ display:grid;place-items:center
+}
+.rubik{
+ width:105px;height:105px;border:7px solid #172744;border-radius:15px;
+ background:conic-gradient(#fff 0 16%,#1682ee 16% 32%,#ffdb36 32% 48%,#fff 48% 64%,#e84a5d 64% 80%,#31bb85 80%);
+ transform:rotate(-12deg);box-shadow:12px 15px 25px #102c5d35
+}
+.product-body{padding:18px}
+.tag{font-size:10px;color:var(--blue);font-weight:bold;letter-spacing:1px}
+.product h3{font-size:17px;margin:12px 0 8px}
+.product p{font-size:13px;color:var(--muted);line-height:1.6;min-height:60px}
+.product .btn{width:100%;text-align:center;margin-top:12px;padding:11px;font-size:13px}
+
+/* ORDER PROCESS */
+.process{background:white}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{padding:25px;border:1px solid #e5eaf3;border-radius:15px;background:#fff}
+.number{
+ width:40px;height:40px;border-radius:12px;background:#e8f2ff;
+ display:grid;place-items:center;color:var(--blue);font-weight:bold
+}
+.step h3{margin:17px 0 10px}
+.step p{color:var(--muted);line-height:1.7;font-size:14px}
+
+/* CONTACT */
+.contact-box{
+ background:linear-gradient(120deg,#07152f,#123d7a);
+ color:white;padding:40px;border-radius:20px;
+ display:flex;justify-content:space-between;align-items:center;gap:20px
+}
+.contact-box p{color:#c7d7f4;line-height:1.7;margin-top:10px}
+
+/* FOOTER */
+footer{background:#061126;color:#9aaccb;padding:32px 0;font-size:13px}
+.footer-content{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:white}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .hero-content{grid-template-columns:1fr}
+ .cube-art{min-height:250px}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .menu{gap:12px}
+}
+@media(max-width:550px){
+ .nav{height:auto;padding:16px 0;flex-wrap:wrap;gap:15px}
+ .menu{width:100%;justify-content:space-between;gap:5px}
+ .menu a{font-size:12px}
+ .hero-content{padding:45px 0}
+ .hero p{font-size:15px}
+ .cube{width:175px;height:175px}
+ .feature-grid{gap:5px}
+ .feature b{font-size:12px}
+ .feature small{font-size:10px}
+ .products{gap:10px}
+ .product-image{height:135px}
+ .product-body{padding:12px}
+ .product h3{font-size:14px}
+ .product p{font-size:12px;min-height:75px}
+ .steps{grid-template-columns:1fr}
+ section.content{padding:55px 0}
+ .heading h2{font-size:29px}
+ .contact-box{padding:25px;flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">NOVA<span>CUBE</span></a>
+  <nav class="menu">
+   <a href="#home">Trang chủ</a>
+   <a href="#products">Sản phẩm</a>
+   <a href="#process">Đặt hàng</a>
+   <a href="#contact" class="nav-btn">Liên hệ</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div>
+   <div class="pill">✦ RUBIK & ACCESSORIES</div>
+   <h1>Your Cube.<br><span>Our Care.</span></h1>
+   <p>
+    Khám phá thế giới Rubik cùng NovaCube.
+    Từ những chiếc speedcube đầu tiên đến các dòng cube cao cấp,
+    chúng tôi đồng hành cùng đam mê của bạn.
+   </p>
+   <div class="buttons">
+    <a href="#products" class="btn primary">Khám phá sản phẩm →</a>
+    <a href="#process" class="btn outline">Cách đặt hàng</a>
+   </div>
+  </div>
+  <div class="cube-art">
+   <div class="cube">
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="features">
+ <div class="container feature-grid">
+  <div class="feature"><b>Đặt trước theo đợt</b><small>Hạn chế tồn kho</small></div>
+  <div class="feature"><b>Tư vấn tận tâm</b><small>Chọn cube phù hợp</small></div>
+  <div class="feature"><b>Minh bạch đơn hàng</b><small>Theo dõi từng giai đoạn</small></div>
+ </div>
+</div>
+
+<section class="content" id="products">
+ <div class="container">
+  <div class="heading">
+   <small>NOVACUBE COLLECTION</small>
+   <h2>Sản phẩm nổi bật</h2>
+   <p>Những lựa chọn dành cho cộng đồng yêu thích Rubik.</p>
+  </div>
+
+  <div class="notice">
+   <b>ℹ️ Lưu ý đặt hàng:</b>
+   NovaCube hoạt động theo hình thức đặt trước và gom đơn hàng tháng.
+   Giá, tiền đặt cọc (nếu có), thời gian dự kiến và điều kiện hủy
+   sẽ được xác nhận trước khi khách đồng ý đặt hàng.
+   Hình ảnh bên dưới là minh họa, không đại diện cho hàng tồn kho.
+  </div>
+
+  <div class="products">
+   <article class="product">
+    <div class="product-image"><div class="rubik"></div></div>
+    <div class="product-body">
+     <span class="tag">3×3 SPEEDCUBE</span>
+     <h3>MoYu 3×3 Series</h3>
+     <p>Các lựa chọn cube 3×3 dành cho luyện tập và nâng cao kỹ năng.</p>
+     <a class="btn primary" href="tel:0326055975">Liên hệ hỏi hàng</a>
+    </div>
+   </article>
+
+   <article class="product">
+    <div class="product-image"><div class="rubik" style="width:85px;height:85px"></div></div>
+    <div class="product-body">
+     <span class="tag">2×2 SPEEDCUBE</span>
+     <h3>QiYi 2×2 Series</h3>
+     <p>Cube 2×2 nhỏ gọn, phù hợp làm quen với speedcubing.</p>
+     <a class="btn primary" href="tel:0326055975">Liên hệ hỏi hàng</a>
+    </div>
+   </article>
+
+   <article class="product">
+    <div class="product-image"><div class="rubik"></div></div>
+    <div class="product-body">
+     <span class="tag">PREMIUM CUBE</span>
+     <h3>GAN 3×3 Series</h3>
+     <p>Tham khảo các dòng cube thuộc phân khúc cao cấp.</p>
+     <a class="btn primary" href="tel:0326055975">Liên hệ hỏi hàng</a>
+    </div>
+   </article>
+
+   <article class="product">
+    <div class="product-image">
+     <div class="rubik" style="width:115px;height:75px;border-radius:18px;background:linear-gradient(135deg,#0b1c3a,#267bda)"></div>
+    </div>
+    <div class="product-body">
+     <span class="tag">ACCESSORIES</span>
+     <h3>Lube & phụ kiện</h3>
+     <p>Sản phẩm chăm sóc và bảo quản khối Rubik.</p>
+     <a class="btn primary" href="tel:0326055975">Liên hệ hỏi hàng</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="content process" id="process">
+ <div class="container">
+  <div class="heading">
+   <small>HOW IT WORKS</small>
+   <h2>Quy trình đặt hàng</h2>
+   <p>Đơn hàng được xử lý minh bạch qua từng giai đoạn.</p>
+  </div>
+  <div class="steps">
+   <div class="step">
+    <div class="number">01</div>
+    <h3>Gửi yêu cầu</h3>
+    <p>Liên hệ NovaCube để hỏi sản phẩm, giá dự kiến và lịch gom đơn.</p>
+   </div>
+   <div class="step">
+    <div class="number">02</div>
+    <h3>Xác nhận đơn</h3>
+    <p>Thống nhất giá, tiền đặt cọc nếu áp dụng, điều kiện hủy và thời gian dự kiến.</p>
+   </div>
+   <div class="step">
+    <div class="number">03</div>
+    <h3>Nhận sản phẩm</h3>
+    <p>Hàng được kiểm tra sau khi nhận từ nhà cung cấp, sau đó liên hệ khách để bàn giao.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="content" id="contact">
+ <div class="container">
+  <div class="contact-box">
+   <div>
+    <small style="color:#54dfff;font-weight:bold;letter-spacing:2px">LET'S CONNECT</small>
+    <h2 style="margin-top:12px">Bắt đầu hành trình speedcubing!</h2>
+    <p>Cần tư vấn sản phẩm hoặc thông tin đợt đặt trước?<br>Liên hệ NovaCube ngay.</p>
+   </div>
+   <a class="btn primary" href="tel:0326055975">☎ 0326 055 975</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-content">
+  <div><b>NOVACUBE</b> · Your Cube. Our Care.</div>
+  <div>Hotline: 0326 055 975</div>
+  <div>Facebook / Zalo: Đang cập nhật</div>
+  <div>© <span id="year"></span> NovaCube</div>
+ </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
